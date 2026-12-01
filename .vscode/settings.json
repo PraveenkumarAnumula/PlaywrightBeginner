@@ -1,0 +1,34 @@
+{
+    // Interpreter: this project's .venv
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true,
+
+    // Testing panel (flask icon in the sidebar) uses pytest
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": ["tests"],
+
+    // Ruff: format + fix + sort imports on save
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.fixAll": "explicit",
+            "source.organizeImports": "explicit"
+        }
+    },
+
+    // Git: one Commit click also pushes to GitHub
+    "git.enableSmartCommit": true,
+    "git.smartCommitChanges": "all",
+    "git.postCommitCommand": "push",
+    "git.autofetch": true,
+    "git.confirmSync": false,
+
+    "editor.rulers": [88],
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.pytest_cache": true,
+        "**/.ruff_cache": true
+    }
+}

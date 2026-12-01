@@ -1,0 +1,50 @@
+[project]
+name = "playwright-beginner"
+version = "0.1.0"
+description = "Playwright + pytest learning POC: UI and API tests for automationintesting.online"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-playwright",
+    "pytest-html",
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+base_url = "https://automationintesting.online"
+# --browser chromium : which browser (override with --browser firefox)
+# --screenshot / --video / --tracing : keep evidence only when a test fails
+addopts = """
+    --browser chromium
+    --screenshot only-on-failure
+    --video retain-on-failure
+    --tracing retain-on-failure
+    --output test-results
+    --html reports/report.html
+    --self-contained-html
+"""
+# Hide a deprecation warning that comes from inside the pytest-base-url plugin
+filterwarnings = [
+    "ignore:Session-scoped fixtures defined as instance methods",
+]
+markers = [
+    "smoke: quick checks that the site is up and key pages load",
+    "ui: tests that drive the browser",
+    "api: tests that call the REST API directly (no browser)",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B"]
